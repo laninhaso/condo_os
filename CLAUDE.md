@@ -31,3 +31,11 @@ Regras permanentes:
 - Dependência inadequada encontrada: não corrija por conta própria; registre em `docs/roadmap-arquitetural.md` (seção da onda correspondente) com o porquê.
 - Sem abstração teórica: interface nova só com duas implementações ou uma falsa para teste. Mudança incremental, testada, sem reescrita.
 - Mudou só documentação: não suba `VERSION`.
+
+## Plano going forward (17/12/2026)
+
+O trabalho é organizado em **cards**: `docs/plano-going-forward.md` (visão, fases, divergências resolvidas) e `docs/plano/F0..F5-*.md` (57 cards com critérios de aceite e dependências). Índice gerado: `docs/plano/INDICE.md`.
+- Antes de começar um card: `python3 ferramentas/cards.py --pronto ID` (dependências concluídas em `docs/plano/concluidos.txt`) e responda as 7 perguntas acima.
+- Ao mudar um card ou criar outro: `python3 ferramentas/cards.py --escrever` (valida e regera "Desbloqueia" e o índice). `tests/test_cards.py` falha se ficar desatualizado.
+- Cards `DEC-` e os de produção (PRD-04, PRD-07) só uma pessoa fecha. Não decida por ela.
+- As propostas de `.claude/`, hooks e Actions do plano **não estão aplicadas**; só entram pelos cards HAR-xx, com aprovação.

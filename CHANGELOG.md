@@ -12,6 +12,12 @@ Registra `docs/diretrizes-estrategicas.md`, `docs/diagnostico-arquitetural.md`, 
 
 **Como aplicar:** nada.
 
+## [Sem versão] — 2026-12-17 — plano going forward em cards (só documentação e ferramenta de planejamento)
+
+Acrescenta `docs/plano-going-forward.md`, `docs/plano/` (57 cards em 6 fases, índice gerado e 4 anexos), `ferramentas/cards.py` (validador e gerador do índice) e `tests/test_cards.py`. Nenhum código do motor, config, núcleo ou produção foi alterado; `VERSION` continua 0.10.0.
+
+**Como aplicar:** nada.
+
 ## [0.10.0] — 2026-12-17 — o que nasceu no primeiro condomínio entre 12 e 15/12: painel ao vivo, vitrine e rotinas enxutas
 
 ### Por quê

@@ -4,7 +4,7 @@ Gestão condominial com o Claude: regras, prompts de tarefas agendadas, modelos 
 
 > Versão **0.10.0** (`VERSION`). Repositório privado. Ver `CHANGELOG.md`.
 >
-> **Direção do produto:** `docs/diretrizes-estrategicas.md` (independente de administradora, de provedor de IA e do Claude Code). Diagnóstico: `docs/diagnostico-arquitetural.md`; roadmap: `docs/roadmap-arquitetural.md`.
+> **Direção do produto:** `docs/diretrizes-estrategicas.md` (independente de administradora, de provedor de IA e do Claude Code). Diagnóstico: `docs/diagnostico-arquitetural.md`; roadmap: `docs/roadmap-arquitetural.md`; **plano de cards: `docs/plano-going-forward.md`**.
 
 ## Estrutura
 
