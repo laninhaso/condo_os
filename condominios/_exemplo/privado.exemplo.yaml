@@ -1,0 +1,40 @@
+# Valores sintéticos (o _exemplo pode ter valores aqui porque nada é real).
+gestor:
+  nome: "Carlos"
+  nome_completo: "Carlos Exemplo"
+conta:
+  email_condominio: "condominio@exemplo.com"
+administradora:
+  contato_nome: "Ana"
+  contato_email: "ana@exemplo.com"
+drive:
+  pasta_raiz_id: "EXEMPLO-PASTA-RAIZ"
+  financeiro_id: "EXEMPLO-PASTA-01"
+  assembleias_id: "EXEMPLO-PASTA-02"
+  contratos_id: "EXEMPLO-PASTA-03"
+  propostas_id: "EXEMPLO-PASTA-03B"
+  operacional_id: "EXEMPLO-PASTA-04"
+  planilhas_id: "EXEMPLO-PASTA-05"
+  normativos_id: "EXEMPLO-PASTA-06"
+  memoria_id: "EXEMPLO-PASTA-07"
+  backups_regras_id: "EXEMPLO-PASTA-07-BACKUPS"
+  manutencao_id: "EXEMPLO-PASTA-08"
+  comunicacao_id: "EXEMPLO-PASTA-09"
+  template_email_id: "EXEMPLO-PASTA-TEMPLATE"
+planilhas:
+  pendencias_id: "EXEMPLO-PLANILHA-PENDENCIAS"
+  manutencao_id: "EXEMPLO-PLANILHA-MANUTENCAO"
+  contratos_id: "EXEMPLO-PLANILHA-CONTRATOS"
+  limpeza_id: "EXEMPLO-PLANILHA-LIMPEZA"
+  melhorias_id: "EXEMPLO-PLANILHA-MELHORIAS"
+  historico_financeiro_id: "EXEMPLO-PLANILHA-FINANCEIRO"
+  registro_documentos_id: "EXEMPLO-PLANILHA-REGISTRO"
+documentos:
+  mapa_documentos_id: "EXEMPLO-DOC-MAPA"
+paineis:
+  mindmap_url: "https://paineis.exemplo.com/mindmap"
+  kanban_url: "https://paineis.exemplo.com/kanban"
+  painel_url: "https://paineis.exemplo.com/painel"
+tarefas:
+  email_semanal_id: "EXEMPLO-TAREFA-SEMANAL"
+  compra_limpeza_id: "EXEMPLO-TAREFA-LIMPEZA"

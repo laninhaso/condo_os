@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>__TITLE__</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f7f6f2;--ink:#1f2328;--mut:#6b7280;--line:#e5e2d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fffdf8;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:20px;margin:0}.upd{color:var(--mut);font-size:13px}.tot{margin-left:auto;color:var(--mut);font-size:13px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:16px 20px 40px;align-items:start}
+.col{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.col h2{margin:0;padding:10px 14px;font-size:16px;color:#fff;display:flex;justify-content:space-between}.col h2 span{font-weight:400;opacity:.9;font-size:13px}
+.col .sub{padding:6px 14px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line)}
+.cards{padding:10px;display:flex;flex-direction:column;gap:10px}
+.card{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:9px 11px;background:#fff}
+.card.done{opacity:.5}.card.done .t{text-decoration:line-through}
+.top{display:flex;gap:8px;align-items:flex-start}.top input{width:18px;height:18px;margin:2px 0 0;flex:none;cursor:pointer}
+.cod{font-size:11px;font-weight:700;background:#f0ede2;color:#5b5444;border-radius:4px;padding:1px 6px;flex:none;margin-top:1px}
+.t{font-weight:600}.what{margin:5px 0 0;color:#374151;font-size:13px}
+.meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut)}.meta b{color:#374151}
+.prazo{overflow-wrap:anywhere}.prazo.v{color:#b42318;font-weight:600}
+.quem{display:inline-block;font-size:11px;border-radius:4px;padding:0 6px;margin-top:6px;background:#eef2f7;color:#334155}
+.quem.cs{background:#f3e8ff;color:#6b21a8}.quem.ag{background:#fff1e0;color:#9a3412}
+.dep{margin-top:5px;font-size:12px;color:#5b4a8a;background:#f1eefb;border-radius:5px;padding:2px 6px}
+.note{padding:0 20px 30px;color:var(--mut);font-size:12px;max-width:900px}
+.sync{margin:16px 20px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-left:5px solid #1e5631;border-radius:8px;font-size:13px}.sync p{margin:0 0 6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts[hidden]{display:none}
+.btn{font:inherit;font-size:14px;border:1.5px solid #1e5631;color:#1e5631;background:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}.btn.ghost{border-color:#9ca3af;color:#4b5563}
+.sb{margin-left:auto;font-size:10.5px;border-radius:4px;padding:1px 6px;flex:none;white-space:nowrap}.sb.a{background:#fff4e5;color:#9a3412}.sb.ok{background:#eaf5ec;color:#1e5631}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1 id="h1"></h1><span class="upd" id="upd"></span><span class="tot" id="tot"></span></header>
+<section class="sync"><p id="st"></p><p><b>A enviar:</b> <span id="pend"></span></p><div id="acts" class="acts"><a id="mail" class="btn" href="#">Enviar por e-mail</a><button id="copy" class="btn" type="button">Copiar texto</button><button id="sent" class="btn ghost" type="button">Já enviei</button></div></section>
+<div class="board" id="board"></div>
+<p class="note" id="note"></p>
+<script>
+{
+// Dados injetados pelo build. data = {colunas:[[prio,nome,cor,sub]], tarefas:[{p,c,t,w,who,d,v,q,dep}]}; q: s gestor, c conselho, a assembleia
+const PAYLOAD=/*__CONDOOS_PAYLOAD__*/null;
+const CFG=(PAYLOAD&&PAYLOAD.cfg)||{},D=(PAYLOAD&&PAYLOAD.data)||{colunas:[],tarefas:[]};
+const T=D.tarefas,COLS=D.colunas,MAIL=CFG.email_retorno||'',SH=CFG.planilhas||{},KEY=CFG.storage_key||'condoos';
+const Q={s:['{{gestao.cargo}}',''],c:['conselho','cs'],a:['assembleia','ag']};
+const $=id=>document.getElementById(id);
+$('h1').textContent=CFG.titulo_kanban||'Próximos passos';$('upd').textContent=(CFG.nome||'')+(CFG.atualizado_em?' · atualizado em '+CFG.atualizado_em:'');
+$('note').innerHTML='Etiquetas: <b>{{gestao.cargo}}</b> = decide sem consultar ninguém; <b>conselho</b> = ouvir o conselho; <b>assembleia</b> = precisa de votação.'+(MAIL?' Se o botão de e-mail não abrir, copie o texto e envie para o e-mail do condomínio com o mesmo assunto.':'');
+let done={},sync={},mcp=null;try{done=JSON.parse(localStorage.getItem(KEY)||'{}');sync=JSON.parse(localStorage.getItem(KEY+'-sync')||'{}')}catch(e){}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function hoje(){const d=new Date(),dd=String(d.getDate()).padStart(2,'0'),mm=String(d.getMonth()+1).padStart(2,'0');return[dd+'/'+mm+'/'+d.getFullYear(),d.getFullYear()+'-'+mm+'-'+dd]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem(KEY+'-sync',JSON.stringify(sync))}catch(_){}}
+const isDone=c=>!!done[c],isSync=c=>!!sync[c],pend=()=>T.filter(x=>isDone(x.c)!==isSync(x.c));
+const badge=x=>isDone(x.c)!==isSync(x.c)?'<span class="sb a">a enviar</span>':isDone(x.c)?'<span class="sb ok">✓ registrado</span>':'';
+function draw(){$('board').innerHTML=COLS.map(([p,n,c,s])=>{const L=T.filter(x=>x.p===p);
+ return '<section class="col" style="--c:'+esc(c)+'"><h2 style="background:'+esc(c)+'">'+esc(n)+'<span>'+L.length+' tarefas</span></h2><div class="sub">'+esc(s)+'</div><div class="cards">'+
+ L.map(x=>'<div class="card'+(isDone(x.c)?' done':'')+'"><div class="top"><input type="checkbox" data-c="'+esc(x.c)+'"'+(isDone(x.c)?' checked':'')+' aria-label="Marcar como concluída"><span class="cod">'+esc(x.c)+'</span><span class="t">'+esc(x.t)+'</span>'+badge(x)+'</div><p class="what">'+esc(x.w)+'</p><div class="meta"><span><b>Com quem:</b> '+esc(x.who)+'</span><span class="prazo'+(x.v?' v':'')+'"><b>Prazo:</b> '+esc(x.d)+'</span></div>'+(x.dep?'<div class="dep">↳ depende de: '+esc(x.dep)+'</div>':'')+'<span class="quem '+Q[x.q||'s'][1]+'">'+Q[x.q||'s'][0]+'</span></div>').join('')+'</div></section>'}).join('');
+ $('tot').textContent=T.filter(x=>!isDone(x.c)).length+' de '+T.length+' tarefas em aberto';drawSync()}
+function drawSync(){const P=pend(),fe=P.filter(x=>isDone(x.c)).map(x=>x.c),re=P.filter(x=>!isDone(x.c)).map(x=>x.c);
+ $('st').textContent=mcp?'Conectado à planilha: ao marcar, a planilha é atualizada na hora.':'Marque os itens concluídos e toque em "Enviar por e-mail"; a rotina semanal lança nas planilhas antes de montar o relatório.';
+ if(!P.length||!MAIL&&!mcp){if(!P.length&&mcp){$('pend').textContent='nada a enviar';$('acts').hidden=true;return}$('pend').textContent=P.length?'(configure email_retorno)':'nada a enviar';$('acts').hidden=!P.length||!MAIL;if(!P.length)return}
+ $('acts').hidden=!MAIL;$('pend').textContent=(fe.length?'concluídas: '+fe.join(', '):'')+(fe.length&&re.length?' · ':'')+(re.length?'reabertas: '+re.join(', '):'');
+ const br=hoje()[0],subj='[Próximos passos] '+(fe.length?'Concluídas: '+fe.join(', '):'')+(fe.length&&re.length?' | ':'')+(re.length?'Reabertas: '+re.join(', '):'');
+ const body=P.map(x=>(isDone(x.c)?'Concluída':'Reaberta')+' – '+x.c+' – '+x.t).join('\n')+'\n\nMarcado em '+br+'.';
+ $('mail').href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);$('copy').dataset.txt=subj+'\n\n'+body}
+// ---- Sincronização direta com a planilha (espelho de condoos/kanban_sync.py; só ativa com o conector de planilhas do artefato)
+const SYNC=CFG.sync||{regras:[],servidor:'Google Sheets'};
+const colIdx=L=>{let n=0;for(const ch of String(L).toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1};
+const ruleFor=c=>(SYNC.regras||[]).find(r=>new RegExp(r.padrao).test(c));
+async function call(tool,input){const r=await mcp.callTool(SYNC.servidor||'Google Sheets',tool,input);const p=r&&r.payload;return p&&p.content?p.content:p}
+async function toSheet(c,on){
+ const R=ruleFor(c);if(!R)return false;const K=R.colunas,id=R.planilha_id;if(!id)return false;
+ const g=await call('get_values',{spreadsheetId:id,range:R.aba+'!A1:'+K.historico+'200'});
+ const rows=(g&&g.values)||[],ci=colIdx(K.codigo);
+ const i=rows.findIndex((r,ix)=>ix>=1&&String(r[ci]==null?'':r[ci]).trim()===c);if(i<1)return false;
+ const r=rows[i],get=k=>{const v=r[colIdx(K[k])];return v==null?'':v};
+ const[br,iso]=hoje(),nota=br+': '+(on?'concluído':'reaberto')+' pelo(a) '+(CFG.rotulo_gestor||'gestor')+' na página Próximos passos';
+ const hist=(get('historico')?get('historico')+'; ':'')+nota,st=on?R.status_concluido:R.status_aberto;
+ await call('update_values',{spreadsheetId:id,range:R.aba+'!'+K.status+(i+1)+':'+K.historico+(i+1),values:[[st,get('aberto_em'),iso,hist]]});
+ return true}
+async function push(){
+ if(!mcp)return;
+ for(const x of pend()){try{if(await toSheet(x.c,isDone(x.c))){sync[x.c]=isDone(x.c);save()}}catch(e){$('st').textContent='Não consegui atualizar a planilha agora ('+((e&&e.code)||'erro')+'). Use "Enviar por e-mail".';break}}
+ draw()}
+$('board').addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;done[c]=e.target.checked;save();draw();push()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('copy').dataset.txt||'');$('copy').textContent='Copiado'}catch(_){$('copy').textContent='Não deu para copiar'}setTimeout(()=>{$('copy').textContent='Copiar texto'},2000)});
+$('sent').addEventListener('click',()=>{for(const x of pend())sync[x.c]=isDone(x.c);save();draw()});
+draw();
+(async()=>{try{if(window.claude&&window.claude.use&&(SYNC.regras||[]).length){mcp=await window.claude.use('mcp');if(mcp){drawSync();push()}}}catch(_){mcp=null}})();
+}
+</script></body></html>

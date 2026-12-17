@@ -1,0 +1,20 @@
+# segredos e dados privados: NUNCA versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+token*.json
+client_secret*.json
+condominios/*/privado.yaml
+# saída renderizada (contém dados do condomínio quando há privado.yaml)
+saida/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# memória de produção copiada para conferência de fidelidade (traz nomes, e-mails e ids)
+condominios/*/CLAUDE.atual.md
+# banco, trava de escrita, áudios e tokens do motor (dados do condomínio): nunca versionar
+data/

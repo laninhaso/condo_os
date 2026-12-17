@@ -1,0 +1,71 @@
+# Copie para privado.yaml (ignorado pelo Git) e preencha no computador de quem aplica o núcleo.
+# Aqui ficam nomes de pessoas, e-mails e ids de recursos. Nunca CPF, senha ou token: esses não ficam em arquivo nenhum
+# do repositório (o identificador do site da administradora fica só no .env, ver config.yaml → administradora.login_env).
+gestor:
+  nome_completo: ""
+  nome: ""
+conta:
+  email_condominio: ""
+administradora:
+  contato_email: ""
+  remetente_relatorios: ""
+  contato_nome: ""
+drive:
+  pasta_raiz_id: ""
+  normativos_id: ""
+  financeiro_id: ""
+  documentos_subpasta_id: ""
+  template_email_id: ""
+  nova_pasta_id: ""
+  assembleias_id: ""
+  contratos_id: ""
+  propostas_id: ""
+  operacional_id: ""
+  planilhas_id: ""
+  memoria_id: ""
+  backups_regras_id: ""
+  manutencao_id: ""
+  comunicacao_id: ""
+planilhas:
+  manutencao_id: ""
+  contratos_id: ""
+  limpeza_id: ""
+  pendencias_id: ""
+  melhorias_id: ""
+  historico_financeiro_id: ""
+  registro_documentos_id: ""
+documentos:
+  perguntas_prestacao_url: ""
+  minuta_convencao_url: ""
+  minuta_convencao_id: ""
+  mapa_documentos_id: ""
+paineis:
+  mindmap_url: ""
+  kanban_url: ""
+  painel_url: ""
+  seguro_url: ""
+  copias_locais: ""
+tarefas:
+  email_semanal_id: ""
+  compra_limpeza_id: ""
+  compra_limpeza_antiga_id: ""
+fornecedores:
+  triangulo_email: ""
+  quadro_forca: ""
+  zipzap_tel: ""
+  distribuidora_bh_tel: ""
+  triangulo_tel: ""
+  jardinagem_contato: ""
+  corretor_contato: ""
+  piscina_contato: ""
+arquivos:
+  balancete_nov_2026_id: ""
+  prestacao_out_2026_id: ""
+  planilha_dez_parcial_id: ""
+  artefato_manutencao_antigo: ""
+  contrato_administradora_id: ""
+  contrato_bombas_id: ""
+advogado:
+  tratamento: ""
+  nome: ""
+  escritorio: ""

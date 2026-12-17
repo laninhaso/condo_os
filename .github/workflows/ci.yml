@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: testes (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Instalar o pacote e as dependências
+        run: python -m pip install -e .
+      - name: Validar núcleo, configs e varredura de dados sensíveis
+        run: python ferramentas/aplicar.py validar
+      - name: Testes
+        run: python -m unittest discover -s tests -v
+      - name: O comando condoos existe
+        run: condoos --help
+
+  qualidade:
+    name: qualidade (ruff)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ruff
+      - run: ruff check .
+
+  # Um único nome para exigir na proteção da branch main, mesmo que a matriz mude.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [testes, qualidade]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tudo verde?
+        run: |
+          echo "testes: ${{ needs.testes.result }} · qualidade: ${{ needs.qualidade.result }}"
+          [ "${{ needs.testes.result }}" = "success" ] && [ "${{ needs.qualidade.result }}" = "success" ]

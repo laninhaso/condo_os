@@ -1,0 +1,40 @@
+# Chaves privadas do Yellow Village (valores ficam em privado.yaml, ignorado pelo Git).
+gestor:
+  nome: ''
+  nome_completo: ''
+conta:
+  email_condominio: ''
+administradora:
+  contato_nome: ''
+  contato_email: ''
+drive:
+  pasta_raiz_id: ''
+  financeiro_id: ''
+  assembleias_id: ''
+  contratos_id: ''
+  propostas_id: ''
+  operacional_id: ''
+  planilhas_id: ''
+  normativos_id: ''
+  memoria_id: ''
+  backups_regras_id: ''
+  manutencao_id: ''
+  comunicacao_id: ''
+  template_email_id: ''
+planilhas:
+  pendencias_id: ''
+  manutencao_id: ''
+  contratos_id: ''
+  limpeza_id: ''
+  melhorias_id: ''
+  historico_financeiro_id: ''
+  registro_documentos_id: ''
+documentos:
+  mapa_documentos_id: ''
+paineis:
+  mindmap_url: ''
+  kanban_url: ''
+  painel_url: ''
+tarefas:
+  email_semanal_id: ''
+  compra_limpeza_id: ''

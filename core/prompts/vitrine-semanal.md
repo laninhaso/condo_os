@@ -1,0 +1,12 @@
+# Rotina: vitrine da gestão (e-mail semanal) — {{condominio.nome}}
+
+> Agenda: `{{email_semanal.cron}}` ({{email_semanal.dia_hora}}) · sessão nova · substitui o e-mail semanal completo (`email-semanal.md`, que fica como plano B). Decisão tomada no primeiro condomínio em 14/12/2026: o e-mail mostra o que FOI FEITO; pendências, botões e perguntas ficam só no painel.
+
+Rodada semanal do {{condominio.nome}}. Português, frases diretas, nada inventado (lacuna = "—"). Teste: se o disparo disser "TESTE", assunto com "[TESTE] " e nada é gravado.
+
+1) Leia {{memoria.arquivo}} e o módulo do e-mail semanal na pasta de regras (`{{privado.drive.memoria_id}}`, por título).
+2) Aplique os Relatos pendentes (aba Relatos, linhas com "Aplicado em" vazio e Estado pendente, erro ou aguarda rotina semanal) e atualize a fotografia das planilhas.
+3) **Dados da vitrine sem LLM quando possível:** onde o motor Python estiver instalado, rode `condoos vitrine <id> --financeiro <arquivo> --painel-url <link>` e use o HTML gerado. Sem o motor: monte o JSON da vitrine no formato do `src/condoos/vitrine.py` (kpis, barra, feitos, tabelas, voce_sabia, proximos) a partir das planilhas e desenhe com o gerador da pasta de modelos; nunca escreva o HTML à mão.
+4) Conteúdo, nesta ordem: A semana em números (concluídos no mês, em andamento, resultado do último mês com balancete como "Superávit/Déficit de R$ X", fundo de reserva = saldo REAL no banco, com a data, nunca o saldo contábil da administradora) · Feito nesta semana (agrupado, sem códigos, sem nomes de moradores) · Manutenção no ano (sem seguro e sem mensalidades) · Financeiro (inadimplência só em dois totais anônimos: antigas, mais de {{financeiro.inadimplencia_dias}} dias, e recentes) · Você sabia? (um fato útil por semana, com fonte; sem fato bom, omitir) · Próximos passos (no máximo 3) · botão do painel ({{privado.paineis.painel_url}}).
+5) Envie UM e-mail da conta do condomínio para ela mesma ({{privado.conta.email_condominio}}), assunto "{{condominio.nome_curto}} – vitrine da semana de dd/mm a dd/mm". Conferência: nenhuma pendência com botão, nenhum dado pessoal, números batendo com as planilhas.
+6) Depois do envio, grave o JSON v4 da semana do painel (`core/interfaces/painel-formato-v4.md`): onde houver motor, `condoos painel-semana <id>` gera a curadoria por regras e o CSV; o Claude só refina o que exige julgamento e valida com `condoos painel-semana <id> --validar <arquivo>`.

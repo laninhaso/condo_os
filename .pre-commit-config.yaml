@@ -1,0 +1,21 @@
+# Instalação (uma vez por clone):  pip install pre-commit && pre-commit install
+# Roda antes de cada commit: varredura própria (dados pessoais, ids, tokens, arquivos proibidos) e gitleaks.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: condoos-varrer
+        name: condoos varrer (dados pessoais, ids e segredos)
+        entry: python3 ferramentas/aplicar.py varrer
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: condoos-validar
+        name: condoos validar
+        entry: python3 ferramentas/aplicar.py validar
+        language: system
+        pass_filenames: false
+        always_run: true

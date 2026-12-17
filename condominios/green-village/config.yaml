@@ -1,0 +1,216 @@
+# Condomínio OS: configuração do Ed. Green Village (primeira instância de referência)
+#
+# Este arquivo é versionado. Ele guarda só parâmetros NÃO sensíveis.
+# - Nomes de pessoas, e-mails, ids do Drive/Planilhas/tarefas e endereços dos painéis → privado.yaml (ignorado pelo Git;
+#   as chaves estão listadas em privado.exemplo.yaml).
+# - CPF e senha → em lugar nenhum do repositório. O identificador do site da administradora fica só no .env do computador
+#   da síndica; aqui vai apenas o NOME da variável (administradora.login_env).
+# - Dados do dia a dia (contratos, valores, telefones de prestadores, pendências, financeiro, moradores) → planilhas.
+#
+# Origem dos valores: handoff do projeto na nuvem de 11/12/2026, seção 11 (tabela de parâmetros).
+
+aplicacao:
+  versao_core: "0.10.0"
+  # A operação real roda nas tarefas agendadas originais. Nada do núcleo substitui um prompt de produção sem a
+  # aprovação explícita da síndica (ver apply.md, "Green Village: regras de proteção").
+  situacao: "sombra"
+
+condominio:
+  id: green-village
+  nome: "Ed. Green Village"
+  nome_curto: "Green Village"
+  cidade: "Belo Horizonte"
+  uf: "MG"
+  tipo: "residencial"
+  blocos: 1
+  unidades: 56
+  complexo: "Village Cidade Jardim"
+
+gestao:
+  cargo: "síndica"
+  cargo_com_artigo: "a síndica"
+  do_cargo: "da síndica"
+  ao_cargo: "à síndica"
+  pelo_cargo: "pela síndica"
+  sozinha: "sozinha"
+  ela: "ela"
+  dela: "dela"
+  assinatura_cargo: "A Síndica"
+  agradecimento: "Obrigada!"
+  mandato_ate: "outubro de 2027"
+  orgaos: ["subsíndico", "conselho fiscal", "conselho consultivo"]
+
+calendario:
+  fuso: "America/Sao_Paulo"
+  feriados: "nacionais, estaduais de MG e municipais de Belo Horizonte"
+  # Nacionais e pontos facultativos (Carnaval, Corpus Christi) o motor já calcula. Aqui só os locais; conferir na fonte oficial.
+  feriados_locais:
+    - {data: "15/08", nome: "Assunção de Nossa Senhora (Belo Horizonte)"}
+    - {data: "08/12", nome: "Imaculada Conceição (Belo Horizonte)"}
+
+whatsapp:
+  ddd_padrao: "31"
+
+memoria:
+  pasta_nome: "Green Village"
+  arquivo: "CLAUDE.md"
+  arquivo_historico: "CLAUDE-historico.md"
+  marcador_fim: "FIM DO CLAUDE.md"
+
+modulos:
+  manutencao: true
+  contratos: true
+  cotacoes: true
+  limpeza: true
+  financeiro: true
+  melhorias: true
+  extraordinario: true
+  documentos: true
+  assembleias: true
+  paineis: true
+
+caracteristicas:
+  - elevadores
+  - piscina
+  - aquecimento central de água
+  - gás
+  - SPDA
+  - jardinagem
+  - caixa d'água
+  - garagem
+  - portaria e limpeza terceirizadas
+
+administradora:
+  existe: true
+  nome: "Prosind"
+  site: "https://www.prosind.com.br/sitenovo/index.asp"
+  busca_gmail: "from:prosind.com.br OR from:prosindigital.com.br"
+  caminho_busca: "Meu Condomínio → digitar \"green\" → identificador de acesso (lido do .env só na hora) → Financeiro → Balancetes / Prestação de Contas → último período completo"
+  login_env: "PROSIND_CPF"
+  dia_cobranca: 10
+  contatos_validos: 1
+
+advogado:
+  canal: "nunca contatar diretamente; pedir à gerente da administradora que acione o advogado"
+
+terceirizadas:
+  - empresa: "Saniservis"
+    servico: "portaria e limpeza"
+    quadro: "4 porteiros em 12x36 e 2 faxineiras em 5x2"
+    regra: "manter; não avaliar concorrentes"
+
+decisoes_encerradas:
+  - "Portaria e limpeza (09/12/2026): fica com a Saniservis. Propostas concorrentes (GW 498-2026, Confiare, Metódica, Azul Service) estão encerradas: não cobrar, não comparar, não pedir prorrogação."
+  - "Controle de reembolsos à síndica (descartado): reembolsos aparecem como despesas comuns, sem destaque."
+
+prioridades:
+  - "manutenção, estoque e contratos em dia"
+  - "estruturas da garagem"
+  - "recompor o fundo de reserva"
+  - "caixa e redução de despesas"
+
+preferencias:
+  tom_melhorias: "prático; não precisa ser tão legalista"
+  nao_revelar: "o valor pago hoje ao fornecedor atual, em qualquer pedido de cotação"
+
+manutencao:
+  contratos_valor_fixo: "aquecimento de água, elevadores e piscina, todos mensais"
+  sem_contrato: "dedetização, jardinagem e caixa de gordura"
+  nao_entra: "o seguro do prédio, tratado em Contratos"
+
+cotacoes:
+  minimo_orcamentos: 3
+  max_novos_por_semana: 3
+  followup_dias: 7
+  prazo_resposta_dias: 10
+  envio_autorizado_em: "08/12/2026"
+  rodizio_pesquisa: "administradora, elevadores, aquecimento, piscina, seguro"
+
+compras:
+  limpeza:
+    dia_inicio: 20
+    dia_fim: 24
+    hora: "8h37"
+    cron: "CRON_TZ=America/Sao_Paulo 37 8 20-24 * *"
+    distribuidores: 3
+    pagamento_preferido: "boleto pós-pago"
+    observacao_fornecedores: "O WhatsApp de vendas da Distribuidora Triângulo foi conferido no site oficial em 08/12/2026."
+
+email_semanal:
+  cron: "CRON_TZ=America/Sao_Paulo 43 7 * * 1"
+  dia: "segunda"
+  dia_hora: "segunda-feira às 7h43, horário de Brasília"
+  fonte_visual: "componentes.md da pasta \"Template e-mail semanal\" no Drive e a seção \"Visual\" da memória"
+  cabecalho_email_salvo: "[NÃO APAGAR] Cabeçalho do e-mail semanal"
+  paleta:
+    primaria: "#173d2c"
+    primaria_nome: "verde"
+    fundo: "#f3f0e8"
+    fundo_nome: "off-white"
+    destaque: "#b08d57"
+    destaque_nome: "dourados"
+
+financeiro:
+  referencia: "último balancete recebido"
+  inadimplencia_dias: 45
+  comparar_com: "prestação de contas do mês anterior"
+  balancete_colunas: "Data | Documento | Favorecido | Conta Contábil | Entrada | Saída | Saldo"
+  plano_contas:
+    fundo_reserva: "2.1.01 - Fundo reserva"
+    rateio_deficit: "1.1.03 - Taxa adicional Rateio déficit"
+    excluir_despesa: "1.2.4.34 Isenção tx síndico (lançamento contábil da isenção, não é saída de caixa)"
+    pessoal: "1.2.1.x (inclui a conservadora terceirizada, INSS/Receita e Prefeitura ligados a ela, e segurança)"
+    consumos: "1.2.2.x (energia, água, gás, telefone, material de limpeza)"
+    manutencoes: "1.2.3.x"
+    administrativas: "1.2.4.x, sem a isenção da taxa do síndico"
+  ignorar_maiores: "a conservadora terceirizada (despesa fixa) e a isenção da taxa do síndico"
+  rubricas_especiais: "rateio do déficit em parcelas x/12; fundo de reserva cobrindo a conta ordinária negativa"
+  automacao_futura: "conferência balancete × contratos (pendência O5)"
+
+normas:
+  documentos: "convenção e regimento em Markdown na pasta 06"
+  capitulo: "Capítulo D da convenção"
+  ago: "AGO em novembro (art. 19)"
+  convocacao: "por carta, com 8 dias de antecedência (art. 20)"
+  quoruns:
+    - tema: "alterações na estrutura e na fachada"
+      regra: "unanimidade"
+      artigo: "art. 22"
+    - tema: "matérias de 2/3"
+      regra: "2/3 dos condôminos"
+      artigo: "art. 23"
+    - tema: "rateio de despesas"
+      regra: "por fração ideal"
+      artigo: "art. 24.1"
+    - tema: "fundo de reserva"
+      regra: "conforme a convenção"
+      artigo: "art. 26"
+    - tema: "seguro"
+      regra: "conforme a convenção"
+      artigo: "art. 28"
+
+paineis:
+  atualizacao: "uma vez por semana, em lote, na segunda-feira"
+
+rotinas:
+  emails: "dias úteis, 8h e 18h (Brasília)"
+  alertas: "dias úteis, 9h30 (age só no último dia útil da semana)"
+  conferencia_drive: "dias 1 e 15, 9h"
+  prefixo_alertas: "[WhatsApp Green Village]"
+  prefixo_retorno: "[Retorno Green Village]"
+
+vitrine:
+  excluir_grupos_manutencao: ["Seguro"]
+  nota_manutencao: "O seguro do prédio não entra neste quadro."
+
+seguranca:
+  # Termos que nunca podem aparecer no núcleo (core/). A varredura falha se aparecerem.
+  termos_exclusivos:
+    - "Green Village"
+    - "Prosind"
+    - "Saniservis"
+    - "Village Cidade Jardim"
+    - "Distribuidora Triângulo"
+    - "Confiare"
+    - "Metódica"
+    - "Azul Service"

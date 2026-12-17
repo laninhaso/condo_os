@@ -1,0 +1,57 @@
+{{ condominio.nome_curto }} – semana de {{ semana_ini[:5] }} a {{ semana_fim[:5] }}
+Enviado em {{ hoje }}
+
+{% if acoes %}
+AÇÕES DA SEMANA
+{% for a in acoes %}
+{{ loop.index }}. {{ a }}
+{% endfor %}
+
+{% endif %}
+MANUTENÇÃO
+{% for m in manutencao %}
+- {{ m.item }} [{{ m.situacao }}] próxima: {{ m.proxima }}; prestador: {{ m.prestador or '—' }}
+{% if m.whatsapp %}
+  WhatsApp: {{ m.whatsapp }}
+{% endif %}
+{% if m.email %}
+  E-mail: {{ m.email }}
+{% endif %}
+{% else %}
+Tudo em dia.
+{% endfor %}
+{% for g in garantias %}
+Garantia a vencer: {{ g.item }} – {{ g.servico }}, até {{ g.ate }}
+{% endfor %}
+
+CONTRATOS
+{% for c in contratos %}
+- {{ c.o_que }} – {{ c.prestador }} [{{ c.situacao }}] vence em {{ c.vencimento }}; avisar até {{ c.limite_aviso }}
+{% else %}
+Nenhum contrato pede atenção.
+{% endfor %}
+
+INADIMPLÊNCIA (mais de {{ inadimplencia.dias }} dias)
+{% if inadimplencia.ref %}
+Relatório da administradora de {{ inadimplencia.ref }}; por unidade, sem nomes.
+{% for u in inadimplencia.unidades %}
+- Unidade {{ u.unidade }}: {{ u.parcelas }} parcela(s), {{ u.total }}, maior atraso {{ u.maior_atraso }} dias
+{% else %}
+Nenhuma unidade acima do limite.
+{% endfor %}
+{% if inadimplencia.unidades %}
+Total: {{ inadimplencia.total }}
+{% endif %}
+{% else %}
+— (aguardando o envio da administradora)
+{% endif %}
+
+PENDÊNCIAS ABERTAS
+{% for p in pendencias %}
+- {{ p.codigo }} – {{ p.assunto }}{% if p.proxima %}. Próxima ação: {{ p.proxima }}{% endif %}
+
+{% else %}
+Sem pendências abertas.
+{% endfor %}
+
+Gerado pelo Condomínio OS a partir do banco do condomínio.

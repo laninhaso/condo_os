@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "condoos"
+dynamic = ["version"]
+description = "Condomínio OS: motor determinístico para operar um condomínio (banco, jobs, e-mail)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6",
+    "pydantic>=2.5",
+    "SQLAlchemy>=2.0",
+    "alembic>=1.13",
+    "croniter>=2.0",
+    "Jinja2>=3.1",
+    "pypdf>=4",
+]
+
+[project.optional-dependencies]
+portal = ["playwright>=1.40"]  # download do balancete no portal da administradora (fase 5); opcional
+voz = ["faster-whisper>=1.0"]  # transcrição local de áudio (fase 3); opcional
+
+[project.scripts]
+condoos = "condoos.__main__:principal"
+
+[tool.setuptools.dynamic]
+version = { attr = "condoos.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+condoos = ["migracoes/script.py.mako", "migracoes/versions/*.py", "templates/*.j2"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

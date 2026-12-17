@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>__TITLE__</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f7f6f2;--ink:#1f2328;--mut:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.35 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:#fffdf8;border-bottom:1px solid #e5e2d8;padding:10px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0}.upd{color:var(--mut);font-size:12px}
+.leg{display:flex;gap:12px;color:var(--mut);font-size:12px;align-items:center;flex-wrap:wrap}
+.leg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+button{font:inherit;border:1px solid #cfcab9;background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;color:#1f2328}
+#wrap{overflow:auto;height:calc(100vh - 52px)}#map{position:relative}
+svg{position:absolute;left:0;top:0;pointer-events:none}
+.n{position:absolute;padding:5px 9px;border-radius:8px;border:1.5px solid;background:#fff;font-size:12.5px}
+.n.has{cursor:pointer}.n .t{font-weight:600}.n .d{color:#4b5563;font-size:11.5px;margin-top:2px}
+.n .cnt{float:right;margin-left:6px;font-size:10px;color:var(--mut)}
+.n .dep{margin-top:4px;font-size:11px;color:#5b4a8a;background:#f1eefb;border-radius:5px;padding:2px 6px}
+.n.p{border-style:dashed;background:#fffbea}.n.o{border-left-width:5px}.n.w{border-left-width:5px;background:#f4f4f2}
+.n.z{border-left-width:5px;background:#f2f8f2;color:#4b5563}.n.z .t{text-decoration:line-through}
+.n.r{font-size:15px;font-weight:700;color:#fff;border:none;padding:10px 14px}.n.c1{font-weight:700;color:#fff;border:none}
+.pl{margin-top:5px;padding:4px 6px;border-radius:5px;background:#fdecea;color:#922b21;font-size:11px}
+.pl ul{margin:2px 0 0;padding-left:15px}.pl.ok{background:#eef6ee;color:#2d6a3e}.pl.wt{background:#efefec;color:#4b5563}
+</style></head><body>
+<header><h1 id="h1"></h1><span class="upd" id="upd"></span>
+<div class="leg"><span><i style="background:#fff;border:1.5px solid #2f6f6f"></i>Processo ativo</span>
+<span><i style="background:#fff;border-left:5px solid #c0392b;border-top:1px solid #ccc"></i>Pendência em aberto</span>
+<span><i style="background:#f4f4f2;border-left:5px solid #8a8a82;border-top:1px solid #ccc"></i>Em espera</span>
+<span><i style="background:#f2f8f2;border-left:5px solid #3f8f55;border-top:1px solid #ccc"></i>Encerrado</span>
+<span><i style="background:#f1eefb;border:1px solid #c9bff0"></i>Depende de</span>
+<span><i style="background:#fffbea;border:1.5px dashed #b7791f"></i>Automação potencial</span></div>
+<span style="flex:1"></span><button onclick="setAll(true)">Expandir tudo</button><button onclick="setAll(false)">Recolher</button></header>
+<div id="wrap"><div id="map"><svg id="svg"></svg></div></div>
+<script>
+// Dados da instância injetados pelo build (condoos.render.build_interface). k: a ativo, p potencial, o pendência, w espera, z encerrado, r raiz, c categoria
+const PAYLOAD=/*__CONDOOS_PAYLOAD__*/null;
+const CFG=(PAYLOAD&&PAYLOAD.cfg)||{},data=(PAYLOAD&&PAYLOAD.data)||{t:'(sem dados)',k:'r',ch:[]};
+document.getElementById('h1').textContent=CFG.titulo_mindmap||'Mind map';
+document.getElementById('upd').textContent=CFG.atualizado_em?'Atualizado em '+CFG.atualizado_em:'';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const COLW=[250,260,280,300],VG=10;let uid=0;
+(function init(n,depth,col){n.ch=n.ch||[];n.id=uid++;n.depth=depth;if(n.col)col=n.col;n.color=col;n.open=depth<2;n.ch.forEach(c=>init(c,depth+1,col))})(data,0,'#333');
+const map=document.getElementById('map'),svg=document.getElementById('svg');
+function setAll(o){(function f(n){n.open=o||n.depth<2;n.ch.forEach(f)})(data);render()}
+function pends(n){const L=[],W=[];(function f(x){if(x.k==='o')L.push('<b>'+esc(x.t)+'</b>'+(x.d?': '+esc(x.d):''));if(x.k==='w')W.push('<b>'+esc(x.t)+'</b>'+(x.dep?' (depende de: '+esc(x.dep)+')':''));x.ch.forEach(f)})(n);if(n.k==='p')L.push('Aguardando decisão para implementar');return[L,W]}
+function mk(n){const e=document.createElement('div');
+ e.className='n'+({p:' p',o:' o',w:' w',z:' z',r:' r',c:' c1'}[n.k]||'')+(n.ch.length?' has':'');
+ e.style.width=COLW[Math.min(n.depth,3)]+'px';
+ if(n.k==='r'||n.k==='c')e.style.background=n.k==='r'?'#1f2d3d':n.color;else e.style.borderColor=n.color;
+ if(n.k==='o'){e.style.borderColor='#e5b4ae';e.style.borderLeftColor='#c0392b'}
+ if(n.k==='w'){e.style.borderColor='#d6d6cf';e.style.borderLeftColor='#8a8a82'}
+ if(n.k==='z'){e.style.borderColor='#cfe3d3';e.style.borderLeftColor='#3f8f55'}
+ let pl='';
+ if(n.k==='r'){let c=0,w=0;(function f(x){if(x.k==='o')c++;if(x.k==='w')w++;x.ch.forEach(f)})(n);pl='<div class="pl" style="color:#fecaca;background:rgba(255,255,255,.08)"><b>⚑ '+c+' pendências · '+w+' em espera</b></div>'}
+ else if(!['o','w','z'].includes(n.k)){const[L,W]=pends(n),st=n.k==='c'?' style="background:rgba(255,255,255,.92);color:#222"':'';
+  pl='<div class="pl'+(L.length?'':' ok')+'"'+st+'>'+(L.length?'<b>⚑ Pendências</b><ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'✓ sem pendências em aberto')+'</div>';
+  if(W.length)pl+='<div class="pl wt"'+st+'><b>⏸ Em espera</b><ul>'+W.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'}
+ e.innerHTML=(n.ch.length?'<span class="cnt">'+(n.open?'−':'+'+n.ch.length)+'</span>':'')+'<div class="t">'+esc(n.t)+'</div>'+(n.d?'<div class="d"'+(n.k==='r'?' style="color:#cbd5e1"':'')+'>'+esc(n.d)+'</div>':'')+(n.dep?'<div class="dep">↳ depende de: '+esc(n.dep)+'</div>':'')+pl;
+ if(n.ch.length)e.onclick=()=>{n.open=!n.open;render()};map.appendChild(e);n.el=e;n.h=e.offsetHeight;return e}
+function render(){[...map.querySelectorAll('.n')].forEach(e=>e.remove());svg.innerHTML='';
+ const vis=[];(function f(n){vis.push(n);mk(n);if(n.open)n.ch.forEach(f)})(data);
+ const xs=[0];for(let i=0;i<4;i++)xs.push(xs[i]+COLW[i]+70);
+ function sub(n){if(!n.open||!n.ch.length)return n.sh=n.h;const s=n.ch.reduce((a,c)=>a+sub(c),0)+VG*(n.ch.length-1);return n.sh=Math.max(n.h,s)}sub(data);
+ function place(n,top){n.x=xs[Math.min(n.depth,4)]+20;n.y=top+n.sh/2-n.h/2;n.el.style.left=n.x+'px';n.el.style.top=n.y+'px';
+  if(n.open&&n.ch.length){const tot=n.ch.reduce((a,c)=>a+c.sh,0)+VG*(n.ch.length-1);let t=top+(n.sh-tot)/2;n.ch.forEach(c=>{place(c,t);t+=c.sh+VG})}}
+ place(data,20);let Wd=0,H=data.sh+40;vis.forEach(n=>{Wd=Math.max(Wd,n.x+COLW[Math.min(n.depth,3)]+40)});
+ map.style.width=Wd+'px';map.style.height=H+'px';svg.setAttribute('width',Wd);svg.setAttribute('height',H);
+ vis.forEach(n=>{if(!n.open)return;n.ch.forEach(c=>{const x1=n.x+COLW[Math.min(n.depth,3)],y1=n.y+n.h/2,x2=c.x,y2=c.y+c.h/2,mx=(x1+x2)/2,p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',`M${x1} ${y1}C${mx} ${y1},${mx} ${y2},${x2} ${y2}`);p.setAttribute('fill','none');p.setAttribute('stroke',c.color);p.setAttribute('stroke-width',n.depth===0?2.5:1.5);p.setAttribute('opacity',.7);
+  if(['p','w','z'].includes(c.k))p.setAttribute('stroke-dasharray','5 4');svg.appendChild(p)})})}
+render();
+</script></body></html>

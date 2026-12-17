@@ -1,0 +1,22 @@
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55;color:#202124;word-break:break-word;overflow-wrap:anywhere;" bgcolor="{{ paleta.fundo }}">
+<div style="border-top:8px solid {{ paleta.primaria }};padding:16px 0;">
+<div style="font-size:28px;font-weight:bold;color:{{ paleta.primaria }};">🧹 Material de limpeza</div>
+<div style="font-size:20px;font-weight:bold;">Pedido de orçamento de {{ pedido.mes_ref }}</div>
+<div style="font-size:14px;color:#5f6368;">{{ condominio.nome_curto }}</div>
+</div>
+{% for f in pedido.fornecedores %}
+<div style="border:1px solid #dadce0;border-radius:8px;padding:16px;margin-bottom:12px;">
+<b>{{ f.nome }}</b>{% if f.preferencial %} <span style="font-size:13px;font-weight:bold;border:1px solid #188038;border-radius:10px;padding:2px 8px;color:#188038;">preferencial</span>{% endif %}
+{% if f.email and f.email in enviados %}<div style="font-size:14px;color:#5f6368;">Já recebeu o pedido por e-mail.</div>{% endif %}
+{% if f.whatsapp %}
+<div style="margin:10px 0"><a href="{{ f.whatsapp }}" style="display:inline-block;padding:12px 18px;border-radius:6px;border:2px solid #25d366;color:#128c4a;font-weight:bold;font-size:16px;text-decoration:none;">📲 Enviar pelo WhatsApp</a></div>
+{% else %}
+<div style="color:#9aa0a6;">— <span style="font-size:14px;font-style:italic;color:#5f6368;">(sem telefone com WhatsApp; informar no projeto)</span></div>
+{% endif %}
+</div>
+{% endfor %}
+<div style="border-left:3px solid #dadce0;padding-left:10px;font-style:italic;font-size:15px;color:#3c4043;">
+{% for linha in pedido.mensagem.split('\n') %}{{ linha }}<br>{% endfor %}
+</div>
+<div style="font-size:13px;color:#5f6368;padding:8px 0;">Gerado pelo Condomínio OS. Só os fornecedores marcados acima receberam por e-mail; os demais, você envia tocando nos links.</div>
+</div>

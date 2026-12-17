@@ -1,0 +1,173 @@
+# Yellow Village: condomínio fictício de teste do operador (conta Google própria, relatório de inadimplência sintético).
+# Nenhum dado aqui é real. Serve para testar o convite do Gmail, o e-mail semanal e a inadimplência de ponta a ponta.
+
+aplicacao:
+  versao_core: "0.10.0"
+  situacao: "rascunho"
+
+condominio:
+  id: yellow-village
+  nome: "Residencial Yellow Village"
+  nome_curto: "Yellow Village"
+  cidade: "Cidade Exemplo"
+  uf: "SP"
+  tipo: "residencial"
+  blocos: 2
+  unidades: 40
+  complexo: ""
+
+gestao:
+  cargo: "síndico"
+  cargo_com_artigo: "o síndico"
+  do_cargo: "do síndico"
+  ao_cargo: "ao síndico"
+  pelo_cargo: "pelo síndico"
+  sozinha: "sozinho"
+  ela: "ele"
+  dela: "dele"
+  assinatura_cargo: "O Síndico"
+  agradecimento: "Obrigado!"
+  mandato_ate: "março de 2028"
+  orgaos: ["conselho fiscal"]
+
+calendario:
+  fuso: "America/Sao_Paulo"
+  feriados: "nacionais, estaduais de SP e municipais de Cidade Exemplo"
+
+whatsapp:
+  ddd_padrao: "11"
+
+memoria:
+  pasta_nome: "Residencial Yellow Village"
+  arquivo: "CLAUDE.md"
+  arquivo_historico: "CLAUDE-historico.md"
+  marcador_fim: "FIM DO CLAUDE.md"
+
+modulos:
+  manutencao: true
+  contratos: true
+  cotacoes: true
+  limpeza: true
+  financeiro: true
+  melhorias: false
+  extraordinario: true
+  documentos: true
+  assembleias: true
+  paineis: false
+
+caracteristicas:
+  - elevadores
+  - garagem
+
+administradora:
+  existe: true
+  nome: "Administradora Exemplo"
+  site: "https://administradora.exemplo.com"
+  busca_gmail: "in:inbox"
+  caminho_busca: "Área do cliente → Financeiro → Balancetes → último período completo"
+  login_env: "ADMINISTRADORA_LOGIN_ID"
+  dia_cobranca: 12
+  contatos_validos: 1
+
+advogado:
+  canal: "pelo e-mail do escritório contratado, só com aprovação do síndico"
+
+terceirizadas:
+  - empresa: "Portaria Exemplo"
+    servico: "portaria"
+    quadro: "2 porteiros em 12x36"
+    regra: "avaliar na renovação"
+
+decisoes_encerradas:
+  - "Troca da empresa de elevadores (01/02/2026): mantida a atual até o fim do contrato."
+
+prioridades:
+  - "manutenção em dia"
+  - "reduzir a inadimplência"
+
+preferencias:
+  tom_melhorias: "objetivo, com riscos jurídicos sinalizados"
+  nao_revelar: "o valor pago hoje ao fornecedor atual"
+
+manutencao:
+  contratos_valor_fixo: "elevadores"
+  sem_contrato: "dedetização e limpeza de caixa d'água"
+  nao_entra: "o seguro do prédio"
+
+cotacoes:
+  minimo_orcamentos: 3
+  max_novos_por_semana: 2
+  followup_dias: 5
+  prazo_resposta_dias: 7
+  envio_autorizado_em: "01/02/2026"
+  rodizio_pesquisa: "elevadores, portaria, seguro"
+
+compras:
+  limpeza:
+    dia_inicio: 1
+    dia_fim: 7
+    hora: "9h10"
+    cron: "CRON_TZ=America/Sao_Paulo 10 9 1-7 * *"
+    distribuidores: 2
+    pagamento_preferido: "boleto"
+    observacao_fornecedores: ""
+
+email_semanal:
+  cron: "CRON_TZ=America/Sao_Paulo 20 8 * * 5"
+  dia_hora: "sexta-feira, 8h20"
+  dia: "sexta"
+  fonte_visual: "core/email/componentes.md"
+  cabecalho_email_salvo: "[NÃO APAGAR] Cabeçalho do relatório"
+  paleta:
+    primaria: "#1f3a5f"
+    primaria_nome: "azul"
+    fundo: "#f5f7fa"
+    fundo_nome: "cinza-claro"
+    destaque: "#c27c0e"
+    destaque_nome: "âmbar"
+
+financeiro:
+  referencia: "último balancete recebido"
+  inadimplencia_dias: 45
+  comparar_com: "prestação de contas do mês anterior"
+  balancete_colunas: "Data | Histórico | Conta | Débito | Crédito | Saldo"
+  plano_contas:
+    fundo_reserva: "3.1 - Fundo de reserva"
+    rateio_deficit: "(não há)"
+    excluir_despesa: "(nenhum lançamento)"
+    pessoal: "4.1.x"
+    consumos: "4.2.x"
+    manutencoes: "4.3.x"
+    administrativas: "4.4.x"
+  ignorar_maiores: "a folha de pagamento"
+  rubricas_especiais: "nenhuma"
+  automacao_futura: "conferência balancete × contratos"
+
+normas:
+  documentos: "convenção e regimento em Markdown na pasta 06"
+  capitulo: "Capítulo III da convenção"
+  ago: "AGO em março (art. 10)"
+  convocacao: "por e-mail e mural, com 10 dias de antecedência (art. 11)"
+  quoruns:
+    - tema: "obras voluptuárias"
+      regra: "2/3 dos condôminos"
+      artigo: "art. 14"
+
+paineis:
+  atualizacao: "uma vez por semana"
+
+rotinas:
+  emails: "dias úteis, 8h e 18h"
+  alertas: "dias úteis, 9h30 (age só no último dia útil da semana)"
+  conferencia_drive: "dias 1 e 15, 9h"
+  prefixo_alertas: "[Alertas Yellow]"
+  prefixo_retorno: "[Retorno Yellow]"
+
+vitrine:
+  excluir_grupos_manutencao: ["Seguro"]
+  nota_manutencao: ""
+
+seguranca:
+  termos_exclusivos:
+    - "Residencial Exemplo"
+    - "Administradora Exemplo"

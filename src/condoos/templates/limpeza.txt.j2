@@ -1,0 +1,18 @@
+Material de limpeza – pedido de orçamento de {{ pedido.mes_ref }}
+{{ condominio.nome_curto }}
+
+{% for f in pedido.fornecedores %}
+{{ f.nome }}{% if f.preferencial %} (preferencial){% endif %}
+
+{% if f.email and f.email in enviados %}
+  Já recebeu o pedido por e-mail.
+{% endif %}
+{% if f.whatsapp %}
+  WhatsApp: {{ f.whatsapp }}
+{% else %}
+  — (sem telefone com WhatsApp; informar no projeto)
+{% endif %}
+
+{% endfor %}
+Mensagem:
+{{ pedido.mensagem }}

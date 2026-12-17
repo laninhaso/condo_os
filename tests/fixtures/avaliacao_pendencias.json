@@ -1,0 +1,6 @@
+[
+ {"texto": "O portão da garagem foi consertado hoje de manhã.", "abertas": [["M1", "Portão da garagem com defeito"], ["M2", "Lâmpada queimada no hall"]], "esperado": ["M1"]},
+ {"texto": "Pedi orçamento do reparo do telhado, aguardando retorno.", "abertas": [["M3", "Reparo do telhado"]], "esperado": []},
+ {"texto": "Trocaram a lâmpada do hall e o interfone voltou a funcionar.", "abertas": [["M2", "Lâmpada queimada no hall"], ["M4", "Interfone sem funcionar"], ["M5", "Pintura do muro"]], "esperado": ["M2", "M4"]},
+ {"texto": "Bom dia a todos, reunião na quinta.", "abertas": [["M1", "Portão da garagem com defeito"]], "esperado": []}
+]

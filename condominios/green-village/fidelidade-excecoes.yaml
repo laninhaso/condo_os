@@ -1,0 +1,34 @@
+# O que a memória de produção (CLAUDE.atual.md) tem e a memória gerada NÃO precisa ter, por ser histórico ou obsoleto.
+# scripts/check_fidelidade.py falha se alguma regra do atual sumir do gerado sem estar listada aqui, e falha também
+# se uma exceção deixar de casar com o atual (exceção velha). Cada item precisa de motivo.
+#
+# Nomes de pessoas e da administradora entram como variáveis ({{privado.*}}, {{administradora.nome}}): o script as
+# resolve com o privado.yaml, porque nome de pessoa não fica em arquivo versionado.
+#
+# regras:  a regra inteira é descartada (casa pelo início do texto, sem acento e sem diferença de maiúsculas).
+# trechos: só o trecho é descartado; o resto da regra continua valendo e precisa estar no gerado.
+
+regras:
+  - secao: 0
+    inicio: "Enxugado em 10/12/2026"
+    motivo: "Registro de edições da própria memória (quem mexeu e quando). O gerado leva a versão do Condomínio OS no lugar."
+
+trechos:
+  - secao: 8
+    trecho: "({{privado.gestor.nome}}, 11/12/2026; erro do teste: O10 e O12 saíram como pendentes, mas a {{administradora.nome}} já tinha confirmado por e-mail e o relatório já tinha chegado)"
+    motivo: "Justificativa histórica da regra (um erro de teste de 11/12/2026). A regra em si e a data entram; o relato do erro não. Autoria e data ficam em regras-locais.md."
+  - secao: 8
+    trecho: "O10 e O12 RESOLVIDOS em 11/12/2026: a {{administradora.nome}} cadastrou o e-mail do condomínio;"
+    motivo: "Registro de duas pendências já resolvidas. Vale o que vem depois (fonte da inadimplência, O5 e O7)."
+  - secao: 8
+    trecho: "; substitui as regras visuais anteriores, inclusive \"nunca texto branco nem faixa de fundo\""
+    motivo: "Regras visuais antigas, já substituídas pelo visual novo."
+  - secao: 12
+    trecho: "Conteúdo de referência: e-mail \"[TESTE] Nova seção: Melhorias e eventos extraordinários\" de 10/12/2026 (sem o botão da {{privado.administradora.contato_nome}} no B7, que já foi superado)."
+    motivo: "Referência a um e-mail de teste de 10/12/2026 que já foi superado."
+  - secao: 12
+    trecho: "O antigo O3 (pilotis) foi movido para B1 e marcado Resolvido na aba Pendências."
+    motivo: "Registro de uma migração já feita (O3 → B1); o estado vive nas planilhas."
+  - secao: 8
+    trecho: "(NOVO, aprovado pela {{privado.gestor.nome}} em 10/12/2026"
+    motivo: "Marca de versão do visual ('NOVO'); a data e a autoria ficam em regras-locais.md."

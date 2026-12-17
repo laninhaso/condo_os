@@ -1,0 +1,22 @@
+{
+ "versao": 4,
+ "semana": "14/12 a 20/12",
+ "atualizado": "2026-12-14",
+ "conta_email": "condominio@exemplo.com",
+ "acoes": [
+  {"cod": "M1", "texto": "marcar a manutenção do portão, vencida desde 03/12.", "msgs": ["PORTAO"]},
+  {"cod": "C1", "texto": "cobrar as propostas do seguro até 18/12."}
+ ],
+ "mostrar": {"manutencao": ["M1", "Elevadores"], "contratos": ["C1"], "melhorias": ["B1"], "atencao": ["O2"]},
+ "fila": ["O3", "M5"],
+ "itens": {
+  "M1": {"status": ["vencido"], "resumo": "Vencida desde 03/12. E-mail enviado em 14/12.", "msgs": ["PORTAO"]},
+  "Elevadores": {"msgs": [{"canal": "whatsapp", "para": "11900000000", "texto": "Bom dia! Pode me passar a data da preventiva? Obrigado!"}]},
+  "B1": {"status": ["cotacao", "novo"], "pergunta": "Pode confirmar se a assembleia aprovou o rateio?", "link": {"rotulo": "Entenda", "href": "https://exemplo.com/b1"}}
+ },
+ "msgs": {
+  "PORTAO": {"canal": "email", "rotulo": "✉️ Pedir data", "para": "portoes@exemplo.com", "assunto": "Manutenção do portão", "texto": "Bom dia!\nPode me passar uma data?\nObrigado!\nO Síndico"}
+ },
+ "financeiro": {"fundo": {"valor": "R$ 10.000,00", "nota": "Saldo no banco em 30/11/2026"}, "dividas": [["Dívidas antigas", "R$ 1.234,56"]]},
+ "perguntas": [{"id": "P1", "texto": "O conselho já recebeu o balancete de novembro?"}]
+}

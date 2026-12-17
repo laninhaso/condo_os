@@ -1,0 +1,81 @@
+{# E-mail semanal. CSS inline, coluna única, sem largura fixa, nada abaixo de 13px (ver core/email/componentes.md). #}
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55;color:#202124;word-break:break-word;overflow-wrap:anywhere;" bgcolor="{{ paleta.fundo }}">
+<div style="border-top:8px solid {{ paleta.primaria }};padding:16px 0;">
+<div style="font-size:34px;font-weight:bold;color:{{ paleta.primaria }};">🏢 {{ condominio.nome_curto }}</div>
+<div style="font-size:24px;font-weight:bold;">Semana de {{ semana_ini[:5] }} a {{ semana_fim[:5] }}</div>
+<div style="font-size:14px;color:#5f6368;">Fotografia semanal do condomínio · enviado em {{ hoje }}</div>
+</div>
+
+{% if acoes %}
+<div style="border:1px solid #dadce0;border-left:6px solid #f9a825;border-radius:8px;padding:16px;margin-bottom:16px;">
+<div style="font-size:22px;font-weight:bold;color:{{ paleta.primaria }};">⚡ Ações da semana</div>
+{% for a in acoes %}
+<div style="margin:8px 0;">{{ loop.index }}. {{ a }}</div>
+{% endfor %}
+</div>
+{% endif %}
+
+<div style="border:1px solid #dadce0;border-radius:8px;padding:16px;margin-bottom:16px;">
+<div style="font-size:22px;font-weight:bold;color:{{ paleta.primaria }};">🔧 Manutenção</div>
+{% for m in manutencao %}
+<div style="border-left:4px solid {{ '#d93025' if m.situacao == 'Vencido' else '#e37400' }};padding-left:10px;margin:12px 0;">
+<b>{{ m.item }}</b> <span style="font-size:13px;font-weight:bold;border:1px solid {{ '#d93025' if m.situacao == 'Vencido' else '#e37400' }};border-radius:10px;padding:2px 8px;">{{ m.situacao }}</span>
+<div style="font-size:14px;color:#5f6368;">Próxima: {{ m.proxima }} · Prestador: {{ m.prestador or '—' }}{% if not m.telefone %} <span style="color:#9aa0a6;">(telefone: — informar no projeto)</span>{% endif %}</div>
+{% if m.whatsapp %}
+<div style="margin:10px 0"><a href="{{ m.whatsapp }}" style="display:inline-block;padding:12px 18px;border-radius:6px;border:2px solid #25d366;color:#128c4a;font-weight:bold;font-size:16px;text-decoration:none;">📲 Enviar pelo WhatsApp</a></div>
+{% endif %}
+{% if m.email %}
+<div style="margin:10px 0"><a href="mailto:{{ m.email }}" style="display:inline-block;padding:12px 18px;border-radius:6px;border:2px solid #1a73e8;color:#1a73e8;font-weight:bold;font-size:16px;text-decoration:none;">✉️ Enviar por e-mail</a></div>
+{% endif %}
+</div>
+{% else %}
+<div style="color:#188038;">Tudo em dia.</div>
+{% endfor %}
+{% if garantias %}
+<div style="margin-top:12px;font-weight:bold;">Garantias a vencer</div>
+{% for g in garantias %}
+<div style="font-size:15px;">{{ g.item }} – {{ g.servico }}: até {{ g.ate }}</div>
+{% endfor %}
+{% endif %}
+</div>
+
+<div style="border:1px solid #dadce0;border-radius:8px;padding:16px;margin-bottom:16px;">
+<div style="font-size:22px;font-weight:bold;color:{{ paleta.primaria }};">📄 Contratos</div>
+{% for c in contratos %}
+<div style="border-left:4px solid {{ '#d93025' if c.situacao != 'Vence em breve' else '#e37400' }};padding-left:10px;margin:12px 0;">
+<b>{{ c.o_que }}</b> – {{ c.prestador }} <span style="font-size:13px;font-weight:bold;border:1px solid #5f6368;border-radius:10px;padding:2px 8px;">{{ c.situacao }}</span>
+<div style="font-size:14px;color:#5f6368;">Vence em {{ c.vencimento }} · avisar até {{ c.limite_aviso }}{% if c.valor %} · {{ c.valor }}{% endif %}</div>
+</div>
+{% else %}
+<div style="color:#188038;">Nenhum contrato pede atenção.</div>
+{% endfor %}
+</div>
+
+<div style="border:1px solid #dadce0;border-radius:8px;padding:16px;margin-bottom:16px;">
+<div style="font-size:22px;font-weight:bold;color:{{ paleta.primaria }};">💰 Inadimplência (mais de {{ inadimplencia.dias }} dias)</div>
+{% if inadimplencia.ref %}
+<div style="font-size:14px;color:#5f6368;">Relatório da administradora de {{ inadimplencia.ref }} · por unidade, sem nomes</div>
+{% for u in inadimplencia.unidades %}
+<div style="margin:6px 0;">Unidade <b>{{ u.unidade }}</b>: {{ u.parcelas }} parcela(s), {{ u.total }}, maior atraso {{ u.maior_atraso }} dias</div>
+{% else %}
+<div style="color:#188038;">Nenhuma unidade acima do limite.</div>
+{% endfor %}
+{% if inadimplencia.unidades %}<div style="margin-top:8px;font-weight:bold;">Total: {{ inadimplencia.total }}</div>{% endif %}
+{% else %}
+<div><span style="color:#9aa0a6;">—</span> <span style="font-size:14px;font-style:italic;color:#5f6368;">(aguardando o envio da administradora)</span></div>
+{% endif %}
+</div>
+
+<div style="border:1px solid #dadce0;border-radius:8px;padding:16px;margin-bottom:16px;">
+<div style="font-size:22px;font-weight:bold;color:{{ paleta.primaria }};">📌 Pendências abertas</div>
+{% for p in pendencias %}
+<div style="margin:10px 0;"><b>{{ p.codigo }}</b> – {{ p.assunto }}
+{% if p.situacao %}<div style="font-size:14px;color:#5f6368;">{{ p.situacao }}</div>{% endif %}
+{% if p.proxima %}<div style="font-size:14px;">Próxima ação: {{ p.proxima }}</div>{% endif %}</div>
+{% else %}
+<div style="color:#188038;">Sem pendências abertas.</div>
+{% endfor %}
+</div>
+
+<div style="font-size:13px;color:#5f6368;padding:8px 0;">Gerado pelo Condomínio OS a partir do banco do condomínio.</div>
+</div>
