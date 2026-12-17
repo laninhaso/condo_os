@@ -3,6 +3,8 @@
 Gestão condominial com o Claude: regras, prompts de tarefas agendadas, modelos de planilha, skills, memória e e-mail semanal, escritos uma vez no **núcleo** e aplicados a cada condomínio por uma **configuração** própria. O Ed. Green Village é a primeira instância e o lugar onde as novidades nascem.
 
 > Versão **0.10.0** (`VERSION`). Repositório privado. Ver `CHANGELOG.md`.
+>
+> **Direção do produto:** `docs/diretrizes-estrategicas.md` (independente de administradora, de provedor de IA e do Claude Code). Diagnóstico: `docs/diagnostico-arquitetural.md`; roadmap: `docs/roadmap-arquitetural.md`.
 
 ## Estrutura
 

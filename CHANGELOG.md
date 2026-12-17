@@ -6,6 +6,12 @@ Formato: [SemVer](https://semver.org/lang/pt-BR/). Cada versão tem uma parte "C
 - **MENOR**: variável, regra, prompt, planilha ou skill nova, compatível com a config anterior (pode exigir preencher variável nova).
 - **CORREÇÃO**: texto ou regra corrigidos sem variável nova.
 
+## [Sem versão] — 2026-12-17 — diretrizes estratégicas e diagnóstico (só documentação)
+
+Registra `docs/diretrizes-estrategicas.md`, `docs/diagnostico-arquitetural.md`, `docs/roadmap-arquitetural.md` e `docs/lacunas-producao-vs-produto.md` e acrescenta a seção de diretrizes ao `CLAUDE.md`. Nenhum código, config, núcleo ou produção foi alterado; `VERSION` continua 0.10.0.
+
+**Como aplicar:** nada.
+
 ## [0.10.0] — 2026-12-17 — o que nasceu no primeiro condomínio entre 12 e 15/12: painel ao vivo, vitrine e rotinas enxutas
 
 ### Por quê
